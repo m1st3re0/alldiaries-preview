@@ -1,0 +1,203 @@
+/* The week is a single sliding strip. Its glass marker moves independently. */
+.week {
+  --week-pad: 7px;
+  padding: var(--week-pad);
+  display: block;
+  overflow: hidden;
+  margin: 0;
+}
+.week-dates {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(3px, .7vw, 8px);
+}
+.dates-leaving { position: absolute; inset: var(--week-pad); pointer-events: none; }
+.week .week-lens { top: var(--week-pad); bottom: var(--week-pad); }
+.week .week-backdrop { inset: var(--week-pad); }
+.week-controls { margin: 0 0 6px; }
+.week .day { min-height: 53px; }
+.week .day span { font-size: 13px; }
+.week-arrow { height: 38px; width: 38px; border-radius: 50%; justify-self: center; }
+.wrap { width: min(1392px, calc(100% - 8vw)); }
+body:not([data-page=cover])::before {
+  background:
+    linear-gradient(90deg, #13072012, #190b2c33 48%, #150925de 79%),
+    linear-gradient(0deg,#130921d6, transparent 62%, #14092188),
+    url('amethyst-frost.jpg') center / cover no-repeat, #160b25;
+  transform: scaleX(-1);
+}
+body[data-page=today]::before {
+  background:
+    linear-gradient(90deg, #150925f2, #180a2c8a 37%, #190c2d12 65%),
+    linear-gradient(0deg,#12071fd9, transparent 62%, #1207209c),
+    url('amethyst-frost.jpg') center / cover no-repeat, #160b25;
+}
+.top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  background: #180a2c40;
+  backdrop-filter: blur(10px);
+  border-color: #f3e8ff20;
+  padding: 8px 14px;
+  min-height: 72px;
+}
+.brand { justify-self: start; }
+.top-tools { display: flex; justify-content: flex-end; gap: 12px; align-items: center; }
+.about-link {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  border: 1px solid #f3e8ff38;
+  background: #24103d40;
+}
+.about-link:hover { background: #7038a55e; }
+#open-planner { min-height: 42px; padding: 8px 14px; font-size: 14px; border-radius: 24px; }
+.diary-nav .nav-backdrop { opacity: .8; }
+.diary-nav a { font-size: 12px; }
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(345px, 1fr);
+  align-items: center;
+  gap: 20px 24px;
+  padding-top: 24px;
+}
+.workspace-head { margin: 0; align-self: center; }
+.workspace-title { text-shadow: 0 2px 18px #120721c9; }
+.workspace-title p { margin: 0 0 6px; color: #f3e8ff; font-weight: 500; }
+.workspace h1 { font-size: clamp(38px, 4vw, 60px); letter-spacing: -.045em; }
+#view-content { min-width: 0; grid-column: 1/-1; }
+.calendar-pane { min-width: 0; }
+.overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(345px, 1fr);
+  gap: 24px;
+}
+.overview-main, .overview-side { min-width: 0; display: grid; align-content: start; gap: 16px; }
+.overview .panel, .workspace .work-grid .panel {
+  background: linear-gradient(125deg,#d6b6f511, #24103d12 60%), #170b2638;
+  border-color: #e8cfff30;
+  box-shadow: inset 0 1px #f3e8ff1c, 0 12px 32px #11091d21;
+  backdrop-filter: blur(2px);
+  text-shadow: 0 1px 5px #0e051c;
+  padding: clamp(16px, 1.5vw, 24px);
+}
+.overview .panel h2 { font-size: clamp(17px, 1.35vw, 21px); letter-spacing: -.025em; }
+.overview .panel-head { margin-bottom: 14px; }
+.week-map { position: relative; min-height: clamp(225px, 32vh, 430px); }
+.lesson-pin {
+  position: absolute;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  border: 0;
+  padding: 4px;
+  background: transparent;
+  transition: transform .24s var(--ease);
+}
+.lesson-pin:hover, .lesson-pin:focus-visible { transform: translateY(-4px); }
+.lesson-pin span {
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f3e8ff;
+  background: #16092bb8;
+  backdrop-filter: blur(6px);
+  border: 1px solid #f3e8ff50;
+  border-radius: 22px;
+  box-shadow: 0 4px 16px #16062070;
+}
+.lesson-pin i { width: 7px; height: 7px; border-radius: 50%; background: #f3e8ff; box-shadow: 0 0 0 5px #f3e8ff26,0 0 12px 3px #d6b6f5; }
+.lesson-pin[data-open-day="0"] { left: 7%; top: 6%; }
+.lesson-pin[data-open-day="1"] { left: 39%; top: 23%; }
+.lesson-pin[data-open-day="2"] { right: 12%; top: 2%; }
+.lesson-pin[data-open-day="3"] { left: 18%; bottom: 17%; }
+.lesson-pin[data-open-day="4"] { right: 22%; bottom: 12%; }
+.lesson-pin[data-open-day="5"] { left: 1%; top: 40%; }
+.lesson-pin[data-open-day="6"] { right: 0; top: 42%; }
+.charts { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr); gap: 16px; }
+.charts .panel { background-color: #1b0c2c75; }
+.completion, .bars { margin-top: 16px; display: flex; align-items: center; min-height: 98px; }
+.completion { gap: clamp(10px,1.6vw,24px); }
+.completion > div + div { flex: 1; }
+.completion p { display: flex; gap: 8px; justify-content: space-between; font-size: 14px; margin: 6px 0; color: #e4d3f5; }
+.progress-ring {
+  flex: none;
+  width: clamp(74px,7vw,102px);
+  aspect-ratio: 1;
+  background: conic-gradient(#d6b6f5 var(--completion), #f3e8ff26 0);
+  padding: 6px;
+  border-radius: 50%;
+}
+.progress-ring b {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: 50%;
+  font-size: 20px;
+  background: #221335;
+}
+.bars { gap: 3px; justify-content: space-between; }
+.load-bar { flex: 1; display: grid; justify-items: center; gap: 5px; background: transparent; padding: 0; border: 0; font-size: 12px; }
+.load-track { height: 54px; width: 11px; border-radius: 9px; display: flex; align-items: end; background: #f3e8ff1c; }
+.load-track i { display: block; width: 100%; border-radius: inherit; background: linear-gradient(#f3e8ff,#a56de2); }
+.load-bar[aria-pressed=true] .load-track, .load-bar:hover .load-track { outline: 1px solid #f3e8ffab; outline-offset: 3px; }
+.summary-panel dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+.summary-cell { padding: 12px 16px; border-radius: 13px; background: #f3e8ff0d; box-shadow: inset 0 1px #f3e8ff12; }
+.summary-cell dt { font-size: 14px; color: #e4d3f5; }
+.summary-cell dd { font-variant-numeric: tabular-nums; margin: 4px 0 0; font-size: 27px; font-weight: 550; line-height: 1.2; }
+#view-content .day-exit { pointer-events: none; }
+.workspace[data-view=journal] .work-grid > .panel:only-child { grid-column: 1/-1; }
+.row > div, .task > div { min-width: 0; overflow-wrap: anywhere; }
+.panel .btn { text-shadow: none; }
+@media (max-width: 1000px) {
+  .wrap { width: calc(100% - 36px); }
+  .workspace, .overview { grid-template-columns: minmax(0,1.35fr) minmax(320px,1fr); gap: 16px; }
+  .completion { flex-wrap: wrap; }
+  .charts { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+  .top-tools { gap: 6px; }
+  #open-planner { font-size: 13px; padding: 7px 10px; }
+  #open-planner svg { display: none; }
+}
+@media (max-width: 760px) {
+  .top { grid-template-columns: auto 1fr; gap: 9px; padding: 8px 10px; position: relative; top: 0; }
+  .top-tools { grid-column: 1/-1; grid-row: 2; justify-content: space-between; }
+  .diary-nav { justify-self: end; }
+  .workspace, .overview { grid-template-columns: minmax(0,1fr); }
+  .workspace { padding-top: 22px; }
+  .workspace-head { flex-direction: row; }
+  .overview, .overview-main { display: contents; }
+  #view-content:has(.overview) { display: flex; flex-direction: column; gap: 14px; }
+  .overview-side { order: 2; }
+  .week-map { min-height: 220px; }
+  .charts { order: 3; }
+  .overview-main > .panel { order: 1; }
+  .overview.day-exit { display: none; }
+  .charts .panel h2 { font-size: 15px; }
+  .completion { margin-top: 12px; }
+  .completion p { font-size: 13px; }
+  .load-track { width: 7px; }
+  .lesson-pin span { padding: 4px 8px; font-size: 12px; }
+  .lesson-pin[data-open-day="1"] { top: 28%; }
+  .lesson-pin[data-open-day="3"] { bottom: 7%; left: 8%; }
+  .lesson-pin[data-open-day="4"] { bottom: 7%; right: 9%; }
+  .lesson-pin[data-open-day="5"], .lesson-pin[data-open-day="6"] { top: 51%; }
+  .lesson-pin[data-open-day="2"] { right: 6%; }
+  body[data-page=today]::before { background-position: 76% center; }
+  .panel-head { flex-wrap: wrap; }
+}
+@media (max-width: 380px) {
+  .top { padding: 7px 6px; gap: 4px; }
+  .top .brand { font-size: 13px; }
+  .top .brand .mark { width: 24px; height: 28px; }
+  .diary-nav { padding-inline: 3px; }
+  .diary-nav a { min-width: 51px; font-size: 10px; }
+  .charts { grid-template-columns: minmax(0,1fr); }
+  .week .day { padding-inline: 1px; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .overview .panel, .workspace .work-grid .panel, .top { background: #24103d; backdrop-filter: none; }
+}

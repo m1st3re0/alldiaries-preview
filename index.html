@@ -1,0 +1,1108 @@
+<!doctype html>
+<html lang="ru" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#24103D">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Дневник</title>
+<!-- Design refinement informed by unslop, Damir Sokolovsky (@heydamir), CC BY 4.0. -->
+<style>
+:root{color-scheme:dark;--bg:#161517;--panel:#1d1c20;--inset:#131215;--line:#39373e;--ink:#f6f1ed;--secondary:#cfcbc9;--muted:#aaa5af;--violet:#d2baff;--violet-bg:#30283a;--orange:#f4b9a2;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;scrollbar-color:#665a7c var(--bg)}
+::selection{background:#c5adff;color:#170d25}
+:focus-visible{outline:2px solid var(--violet);outline-offset:4px}
+h1,h2,h3,p{margin:0} h1,h2,h3{line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+button,input,textarea{font:inherit} button{color:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none} svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1120px,calc(100% - 64px));margin-inline:auto}
+.top{position:sticky;isolation:isolate;z-index:4;top:12px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 16px;border:1px solid var(--line);border-radius:16px;background:#1d1c20f5}
+@supports(backdrop-filter:blur(1px)){.top{background:#1d1c20ec;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}}
+.brand{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:600;white-space:nowrap}
+.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:#29272e;color:var(--ink)}
+nav{display:flex;gap:3px;align-items:center;position:relative;isolation:isolate} nav a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 13px;border-radius:11px;color:var(--muted);font-size:14px;font-weight:550;white-space:nowrap} nav a:hover{color:var(--ink);background:#ffffff12}
+nav a[aria-current]{color:var(--ink)}
+nav .nav-backdrop{position:absolute;z-index:-3;inset:0;pointer-events:none;border-radius:999px;overflow:hidden;background:
+ linear-gradient(122deg,#221f31 4%,#603d7b 19%,#cab0f2 25%,#422d5c 28%,#252034 48%,#9e5f67 72%,#ffc398 77%,#543750 80%,#2b2236 96%)}
+.nav-lens{position:absolute;pointer-events:none;z-index:-1;left:0;top:0;height:100%;width:80px;border-radius:999px;opacity:0;transform-origin:left center;transform:translateX(var(--nav-x,0px)) scaleX(var(--nav-scale,1));--optic-radius:999px;isolation:isolate}
+.nav-lens::after{content:"";position:absolute;inset:0;border:1px solid #f6e8ffd0;border-radius:inherit;background:linear-gradient(164deg,#f7e7ff45,transparent 51%,#eeb08624);box-shadow:inset 0 1px 2px #fff5ffbb,inset 0 -2px 3px #edb1927a,0 5px 16px #0b061488;pointer-events:none}
+.nav-lens.visible{opacity:1}
+
+nav a{position:relative;color:#f2e9fa;text-shadow:0 1px 4px #1a1229,0 0 9px #1a1229}
+nav a[aria-current]{color:#fff7ff;text-shadow:0 1px 4px #241031;background:none}
+nav a:hover{border-radius:999px;background:#ffffff16}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:1px solid transparent;border-radius:8px;font-weight:600;background:var(--ink);color:#211e25;transition:background .18s ease,transform .15s var(--ease)}
+.btn:hover{background:#e8dff2}.btn:active{transform:scale(.98)}.btn.quiet{background:#29272d;border-color:var(--line);color:var(--ink)}.btn.quiet:hover{background:#34313a}
+/* Landing and scroll sequence */
+.hero{position:relative;isolation:isolate;display:grid;align-items:center;min-height:calc(100svh - 72px);overflow:hidden}
+.hero-media{position:absolute;inset:0;z-index:-3;background:#0c0a11 url("assets/amethyst-frost.jpg") 54% 52% / cover no-repeat}
+.hero-media video{display:block;width:100%;height:100%;object-fit:cover;object-position:54% 52%}
+.hero::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(90deg,#0d0b12 0%,#0d0b12f7 19%,#0d0b12b0 38%,#0d0b1220 66%),linear-gradient(0deg,#100e15 0%,#100e1500 27%,#100e1500 78%,#100e1575 100%)}
+.hero-copy{padding-block:56px 82px;position:relative;z-index:1}
+.hero h1{font-size:clamp(62px,8.8vw,126px);font-weight:540;letter-spacing:-.045em;line-height:.95}
+.hero h1 span{display:block;color:var(--violet)}
+.lede{font-size:clamp(17px,2vw,22px);color:var(--ink);max-width:34ch;margin:24px 0 32px}
+.hero .btn{min-height:50px;padding-inline:20px}
+/* The glass carries the project title. Keep the letters above the optical layer. */
+.optic-frame{position:absolute;z-index:2;top:38%;right:max(5%,calc((100% - 1120px)/2));width:clamp(295px,29vw,410px);min-height:138px;display:grid;align-items:center;padding:24px 32px;border-radius:28px;background:#25202932;border:1px solid #f7e8ff92;box-shadow:inset 0 1px 2px #f4e6ff80,0 20px 56px #0c0b10a0;isolation:isolate}
+#optic-mount{position:absolute;inset:0;z-index:-2;pointer-events:none;--optic-radius:28px}
+.optic-frame::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:#17131db0;pointer-events:none}
+.optic-title{color:#fff6ff;font-size:clamp(19px,2vw,27px);font-weight:560;line-height:1.2;letter-spacing:-.02em;max-width:20ch;text-wrap:balance;text-shadow:0 2px 14px #150f1d}
+.optic-frame.surfacing{animation:surface .72s var(--ease) both}
+@keyframes surface{from{transform:translateY(8px);opacity:.82}to{transform:none;opacity:1}}
+.hero-footer{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.scroll-link,.motion-toggle{min-height:40px;display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;background:#171320bf;border:1px solid #ede1ff33;color:#f5eefc;font-size:13px;font-weight:550}
+.scroll-link svg{width:15px;transform:rotate(90deg)}
+.motion-toggle svg{width:15px;height:15px}
+.scroll-link:hover,.motion-toggle:hover{background:#34263df0}
+.scroll-scene{height:160svh;background:var(--bg);border-top:1px solid var(--line)}
+.scene-sticky{position:sticky;top:75px;min-height:calc(100svh - 75px);display:grid;align-items:center;padding-block:42px}
+.scene-grid{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(24px,7vw,105px);align-items:center}
+.scene-grid h2{font-size:clamp(40px,5.3vw,76px);max-width:11ch}
+.scene-grid p{color:var(--muted);margin:18px 0 24px;max-width:34ch;font-size:18px}
+.scene-examples{display:grid;gap:20px;position:relative}
+.scene-step{min-height:125px;display:flex;align-items:center;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 24px}
+.scene-step small{display:block;color:var(--secondary);font-size:14px}
+.scene-step strong{display:block;font-size:clamp(20px,2vw,28px);letter-spacing:-.02em;margin-block:5px}
+.scene-step.is-personal{background:#26232b;border-color:#4c4358}
+.scene-step .scene-kind{color:var(--muted);font-weight:600}
+.scene-step.is-personal .scene-kind{color:var(--violet)}
+.scene-line{width:2px;height:20px;margin:-20px 0 -20px 42px;background:#c5adff;transform-origin:top}
+.iconbox{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:#29272d;color:var(--secondary);flex:none}
+.iconbox.warm{background:#29272d;color:var(--secondary)}
+.workspace{padding:36px 0 106px}.workspace-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.workspace-title p{color:var(--muted);margin-bottom:8px;font-size:15px}
+.workspace h1{font-size:clamp(40px,5vw,64px);font-weight:540}.workspace h1:focus{outline:none}
+.demo{font-size:13px;color:var(--muted);padding:0;white-space:nowrap}
+.week{box-shadow:inset 0 1px 0 #f5dbff1f;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;padding:8px;border:1px solid var(--line);border-radius:16px;background:#1b1720;margin-bottom:24px}
+.day{min-width:0;min-height:52px;padding:6px 4px;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--muted);display:grid;place-content:center;text-align:center;font-size:13px}.day span{font-size:17px;font-weight:600;line-height:1.2;color:var(--ink)}
+.day:hover{background:#ffffff0c}.day[aria-pressed=true]{background:var(--violet-bg);border-color:#795caa;color:#ded1f5}.day[aria-pressed=true] span{color:var(--violet)}
+.work-grid{display:grid;grid-template-columns:1.24fr 1fr;gap:24px;align-items:start}
+.panel{min-width:0;border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--panel)}
+.panel-head{min-width:0;flex-wrap:wrap;display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:16px}.panel h2{font-size:24px;font-weight:550}.panel h3{font-size:18px;font-weight:600}
+.rows{list-style:none;margin:0;padding:0}.row{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:16px 0;border-top:1px solid var(--line)}.row:first-child{border-top:0;padding-top:4px}.row:last-child{padding-bottom:0}.time{color:var(--muted);font-variant-numeric:tabular-nums;font-size:14px}
+.event-name{font-weight:600;font-size:17px}.event-name.main{font-size:17px}.event-sub,.task-meta,.empty,.note-meta{color:var(--muted);font-size:14px}.event-sub{margin:4px 0 10px}
+.row.focus{position:relative;background:#29262e;border-radius:8px;border-top:0;padding:16px 12px;margin:4px -12px}
+.event-action{font-size:13px;min-height:40px}
+.side{display:grid;gap:24px}.task{display:flex;gap:12px;align-items:start}.task+.task{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}
+.due{color:var(--orange);font-weight:600}.task-title{font-weight:600;overflow-wrap:anywhere}
+.link{border:0;background:none;color:var(--violet);font-size:14px;font-weight:600;padding:5px 0}.link:hover{text-decoration:underline;text-underline-offset:3px}
+.note{padding:13px 0;border-top:1px solid var(--line)}.note:first-child{border-top:0;padding-top:0}.note:last-child{padding-bottom:0}.note h3,.note-meta,.note-text{overflow-wrap:anywhere;unicode-bidi:plaintext}.note-meta{margin-top:6px;color:var(--secondary)}.note-text{white-space:pre-wrap;margin-top:8px;color:#e7e1ee}.note .link{margin-top:8px}.note.just-saved{border-radius:12px;animation:saved-flash .65s var(--ease)}@keyframes saved-flash{from{background:#45305e}to{background:transparent}}
+.editor{display:grid;gap:14px}.editor label{display:grid;gap:6px;font-weight:550}.editor input,.editor textarea{width:100%;color:var(--ink);background:var(--inset);border:1px solid #554a67;border-radius:10px;padding:10px 12px;caret-color:var(--violet)}.editor textarea{resize:vertical;min-height:134px}.editor ::placeholder{color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap}.hint{color:var(--muted);font-size:13px}.error{color:var(--orange)}
+.status{color:var(--violet);min-height:24px;margin-top:13px;font-size:14px}
+.week{background:var(--panel);box-shadow:none}
+
+.row.focus{background:linear-gradient(117deg,#322638,#25212c 70%);box-shadow:inset 0 1px 0 #dfc3ed42}
+.note-actions{display:flex;flex-wrap:wrap;column-gap:17px;row-gap:3px}
+.delete-note{color:#ffbda7}
+.notice{position:fixed;z-index:8;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)));transform:translateX(-50%);display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;width:max-content;max-width:calc(100% - 32px);padding:9px 14px;border:1px solid var(--line);border-radius:12px;background:#29262efa;box-shadow:0 12px 24px #12111596}
+.notice .status{margin:0;min-height:0}
+.notice .link{margin:0;text-decoration:underline;text-underline-offset:3px}
+@media(hover:hover) and (pointer:fine){.btn:active{transform:scale(.98)}}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 36px)}.work-grid{grid-template-columns:minmax(0,1fr);gap:22px}
+ .hero{align-items:start;min-height:max(650px,calc(100svh - 68px))}
+ .hero-copy{padding-block:65px 240px}.hero-media,.hero-media video{background-position:70% center;object-position:70% center}
+ .hero::after{background:linear-gradient(180deg,#0d0b12f7,#0d0b12c6 35%,#0d0b1210 68%,#100e15 100%),linear-gradient(90deg,#0d0b1285,transparent 75%)}
+ .optic-frame{top:auto;bottom:16%;right:18px;width:min(320px,calc(100% - 36px));min-height:104px;padding:17px 23px;border-radius:32px}
+ #optic-mount{--optic-radius:32px}.optic-title{font-size:20px}
+ .scene-grid{grid-template-columns:minmax(0,1fr);gap:22px}.scene-grid h2{max-width:14ch}
+ .scene-grid p{font-size:16px}.scene-sticky{padding-block:25px}.scene-step{min-height:90px;padding:13px 15px;gap:12px}
+ .scene-step small{font-size:13px}.scene-line{margin-left:33px}.workspace{padding-top:27px}.week{gap:3px}
+}
+@media(max-width:430px){
+ .top{gap:5px;padding:7px 6px 7px 8px}.brand{font-size:15px;gap:6px}
+ .mark{width:29px;height:29px}.mark svg{width:17px;height:17px}nav{gap:0}nav a{padding-inline:7px;font-size:12px}
+ .panel{padding:16px}.demo{white-space:normal;text-align:left}.week{padding:4px}.day{min-height:56px}
+ .row{gap:7px;grid-template-columns:44px minmax(0,1fr)}.workspace-head{gap:10px;align-items:start;flex-direction:column}
+ .hero h1{font-size:clamp(54px,14vw,66px)}.hero .lede{margin-block:20px 25px}
+ .scroll-link,.motion-toggle{padding-inline:9px;font-size:12px}
+}
+@media(max-width:350px){nav a{padding-inline:5px}.brand{font-size:14px}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .scroll-scene{height:auto}.scene-sticky{position:static}.hero-media video,.motion-toggle{display:none}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+ .top{background:#201829;backdrop-filter:none;-webkit-backdrop-filter:none}
+ #optic-mount{display:none}
+ .scroll-link,.motion-toggle{background:#201829;border-color:#b393c4}
+}
+</style>
+<link rel="stylesheet" href="assets/glass.css">
+<link rel="stylesheet" href="assets/amethyst.css">
+<link rel="stylesheet" href="assets/wave-navigation.css">
+<link rel="stylesheet" href="assets/dashboard.css">
+<link rel="stylesheet" href="assets/tasks.css">
+<link rel="stylesheet" href="assets/planner.css">
+<link rel="stylesheet" href="assets/transfer.css">
+<link rel="stylesheet" href="assets/privacy.css">
+<script src="assets/vault.js"></script>
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="icon" href="assets/icon-192.png">
+<script>
+if (location.protocol !== 'file:') {
+  const manifest = document.createElement('link');
+  manifest.rel = 'manifest';
+  manifest.href = 'manifest.webmanifest';
+  document.head.append(manifest);
+}
+</script>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6a6 6 0 0 0-5-2H3v15h4a6 6 0 0 1 5 2 6 6 0 0 1 5-2h4V4h-4a6 6 0 0 0-5 2Zm0 0v15"/></symbol>
+ <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h2"/></symbol>
+ <symbol id="pen" viewBox="0 0 24 24"><path d="m4 20 4-.8L20 7l-3-3L5 16l-1 4ZM14.5 6.5l3 3M12 20h8"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+ <symbol id="home-icon" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7M5.5 10v10h13V10M10 20v-6h4v6"/></symbol>
+ <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+</svg>
+<header class="top wrap">
+ <a class="brand" href="#today"><span class="mark"><svg aria-hidden="true"><use href="#home-icon"/></svg></span>Главная</a>
+ <nav class="diary-nav" aria-label="Разделы дневника">
+  <span class="nav-backdrop" data-glisse-backdrop aria-hidden="true"></span>
+  <span class="nav-lens" data-optic aria-hidden="true"></span>
+  <svg class="nav-wave" aria-hidden="true">
+   <path id="nav-wave-shape" class="nav-wave-edge"/>
+   <use class="nav-wave-glow" href="#nav-wave-shape"/>
+  </svg>
+  <a href="#today" data-view="today"><svg aria-hidden="true"><use href="#calendar"/></svg><span>Сегодня</span></a>
+  <a href="#study" data-view="study"><svg aria-hidden="true"><use href="#book"/></svg><span>График</span></a>
+  <a href="#journal" data-view="journal"><svg aria-hidden="true"><use href="#pen"/></svg><span>Личное</span></a>
+ </nav>
+ <div class="top-tools">
+  <button type="button" class="about-link" id="open-transfer" aria-label="Данные и установка" title="Данные и установка" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h5m4 0h7M4 17h9m4 0h3"/><circle cx="11" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><span>Данные</span></button>
+  <button type="button" class="btn" id="open-planner"><svg aria-hidden="true"><use href="#calendar"/></svg>Составить расписание</button>
+ </div>
+</header>
+<main>
+ <div id="landing">
+  <section class="hero">
+   <div class="hero-media" data-glisse-backdrop aria-hidden="true">
+    <video id="hero-film" muted playsinline loop preload="none" poster="assets/amethyst-frost.jpg"></video>
+   </div>
+   <div class="optic-frame">
+    <div id="optic-mount" aria-hidden="true"></div>
+    <p class="optic-title">Значение и употребление слова «дневник»</p>
+   </div>
+   <div class="wrap hero-copy">
+    <h1>Учёба и <span>личное</span></h1>
+    <p class="lede">Расписание, задания и личные записи за один день.</p>
+    <a class="btn" href="#today">Открыть дневник <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+   <div class="wrap hero-footer">
+    <a class="scroll-link" href="#story">Как это работает <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <button class="motion-toggle" type="button" id="motion-toggle" hidden>
+     <svg aria-hidden="true"><use href="#pause"/></svg><span>Пауза фона</span>
+    </button>
+   </div>
+  </section>
+  <section class="scroll-scene" id="story">
+   <div class="scene-sticky">
+    <div class="wrap scene-grid">
+     <div><h2>Запись о событии</h2><p>Открой занятие в расписании и запиши впечатление. Дневник сохранит связь с событием.</p><a class="btn quiet" href="#today">Открыть расписание <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+     <div class="scene-examples">
+      <div class="scene-step"><span class="iconbox warm"><svg aria-hidden="true"><use href="#calendar"/></svg></span><div><small class="scene-kind">Учебное событие</small><strong>Разбор примеров</strong><small>12:20 · Русский язык</small></div></div>
+      <div class="scene-line" aria-hidden="true"></div>
+      <div class="scene-step is-personal" id="scroll-note"><span class="iconbox"><svg aria-hidden="true"><use href="#pen"/></svg></span><div><small class="scene-kind">Личная запись</small><strong>После разбора</strong><small>В следующий раз начну с примера про почерк.</small></div></div>
+     </div>
+    </div>
+   </div>
+  </section>
+ </div>
+ <section class="workspace wrap" id="workspace" hidden>
+  <div class="workspace-head"><div class="workspace-title"><p id="date-caption"></p><h1 id="view-title" tabindex="-1"></h1></div></div>
+  <div class="calendar-pane">
+  <div class="week-controls" role="group" aria-label="Перелистывание недель">
+   <button class="week-arrow" type="button" data-shift-week="-1" aria-label="Предыдущая неделя"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+   <p id="week-range" aria-live="polite"></p>
+   <button class="week-arrow" type="button" data-shift-week="1" aria-label="Следующая неделя"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+  </div>
+  <div class="week" id="week" aria-label="День недели" role="group"></div>
+  </div>
+  <div id="view-content"></div>
+  <div class="notice" id="notice" hidden>
+   <p class="status" id="status" role="status"></p>
+   <button class="link" id="undo-delete" type="button" hidden>Отменить удаление</button>
+  </div>
+ </section>
+</main>
+<dialog id="transfer-dialog" aria-labelledby="transfer-title">
+ <header><h2 id="transfer-title">Данные и установка</h2><button type="button" id="close-transfer" aria-label="Закрыть">×</button></header>
+ <section id="privacy-panel">
+  <h3>Защита дневника</h3>
+  <p id="privacy-summary"></p>
+  <div class="transfer-actions"><button id="manage-pin">Установить PIN-код</button><button id="lock-now" hidden>Заблокировать</button></div>
+ </section>
+ <section>
+  <h3>Перенос дневника</h3>
+  <p>Скачайте записи, расписание и задания в один файл JSON. На другом устройстве или сайте откройте его через «Импорт».</p>
+  <div class="transfer-actions">
+   <button id="download-backup"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Экспорт</button>
+   <button id="choose-backup"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M4 16v4h16v-4"/></svg>Импорт</button>
+  </div>
+  <input hidden type="file" id="backup-file" accept=".json,application/json">
+  <p id="transfer-status" role="status"></p>
+  <div id="restore-preview" hidden>
+   <h3>Содержимое копии</h3><p id="backup-summary"></p><p id="backup-warning"></p>
+   <div class="transfer-actions"><button id="cancel-restore">Отмена</button><button id="confirm-restore"></button></div>
+  </div>
+ </section>
+ <section id="install-section"><img src="assets/icon-192.png" width="54" height="54" alt=""><div><h3>Дневник на экране «Домой»</h3><p id="install-help"></p><button id="install-app" hidden>Установить дневник</button></div></section>
+</dialog>
+<dialog id="privacy" aria-labelledby="privacy-title" aria-describedby="privacy-info">
+ <form id="privacy-form" autocomplete="off">
+  <img src="assets/icon-192.png" width="64" height="64" alt="">
+  <h2 id="privacy-title"></h2>
+  <p id="privacy-info"></p>
+  <label id="current-label"><span>PIN-код</span><input name="current" type="password" maxlength="12" inputmode="numeric" autocomplete="off"></label>
+  <label id="recovery-label">Ключ восстановления<input name="recovery" type="password" autocomplete="off" spellcheck="false" maxlength="100"></label>
+  <label id="new-label">Новый PIN-код<input name="pin" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password"></label>
+  <label id="repeat-label">Повторите PIN-код<input name="repeat" type="password" inputmode="numeric" maxlength="12" autocomplete="new-password"></label>
+  <div id="save-key" hidden>
+   <code id="recovery-code"></code>
+   <button id="copy-key" type="button">Скопировать ключ</button>
+   <label><input name="saved" type="checkbox">Я сохранил ключ отдельно от дневника</label>
+  </div>
+  <p role="alert" id="privacy-error"></p>
+  <button id="privacy-submit" type="submit"></button>
+  <button id="privacy-alt" type="button"></button>
+  <button id="privacy-back" type="button">Отмена</button>
+ </form>
+</dialog>
+<dialog class="schedule-dialog" aria-labelledby="lesson-heading">
+ <form class="schedule-form editor" id="lesson-form">
+  <h2 id="lesson-heading">Добавить занятие</h2>
+  <label>Название занятия<input name="lesson" required maxlength="100" autofocus></label>
+  <label>День недели<select name="weekday"></select></label>
+  <label>Время начала<input name="time" type="time" required></label>
+  <label>Подробности<textarea name="detail" maxlength="240" rows="2" placeholder="Например, аудитория и тема занятия"></textarea></label>
+  <p class="hint error" role="alert" hidden></p>
+  <div class="actions"><button class="btn" type="submit">Сохранить занятие</button><button class="btn quiet" type="button" data-close-lesson>Отмена</button></div>
+ </form>
+</dialog>
+<script src="assets/tasks.js"></script>
+<script src="assets/overview.js"></script>
+<script>
+const days = [
+  {weekday:'Понедельник', short:'Пн',
+    events:[
+      {id:'ling', time:'10:40', title:'Русский язык', detail:'Аудитория 304 · Разбор контекстов'},
+      {id:'defense', time:'12:20', title:'Разбор примеров', detail:'Русский язык · Аудитория 304', featured:true},
+      {id:'it', time:'14:00', title:'Информатика', detail:'Аудитория 217 · Практическая работа'}],
+    tasks:[{title:'Отправить презентацию', subject:'Русский язык', due:'Сдать сегодня'}, {title:'Прочитать параграф 12', subject:'Русский язык', due:'К среде'}],
+    grades:[{title:'Анализ текста', subject:'Русский язык', grade:'5'}]},
+  {weekday:'Вторник',short:'Вт',
+    events:[{id:'lit',time:'10:40',title:'Литература',detail:'Аудитория 306 · Обсуждение текста'},{id:'math',time:'12:20',title:'Математика',detail:'Аудитория 212 · Практика'}],
+    tasks:[{title:'Решить задачи 8 и 9',subject:'Математика',due:'К четвергу'}],grades:[]},
+  {weekday:'Среда',short:'Ср',
+    events:[{id:'lang',time:'10:40',title:'Русский язык',detail:'Аудитория 304 · Сочетаемость слов'}],
+    tasks:[{title:'Проверить источники примеров',subject:'Русский язык',due:'К пятнице'}],grades:[]},
+  {weekday:'Четверг',short:'Чт',
+    events:[{id:'math2',time:'12:20',title:'Математика',detail:'Аудитория 212 · Разбор задач'}],
+    tasks:[],grades:[{title:'Задачи 8 и 9',subject:'Математика',grade:'4'}]},
+  {weekday:'Пятница',short:'Пт',
+    events:[{id:'talk',time:'10:40',title:'Литература',detail:'Аудитория 306 · Доклады'}],tasks:[],grades:[]},
+  {weekday:'Суббота',short:'Сб',events:[],tasks:[],grades:[]},
+  {weekday:'Воскресенье',short:'Вс',events:[],tasks:[],grades:[]}
+];
+
+const storageKey = 'pir-diary-notes-v1';
+const scheduleKey = 'pir-diary-schedule-v1';
+const weeklySchedulePrefix = 'pir-diary-schedule-v2:';
+const dayMs = 86_400_000;
+const dateFormat = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', timeZone:'UTC'});
+const rangeFormat = new Intl.DateTimeFormat('ru-RU', {day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
+let todayDate, todayIndex, currentMonday;
+function refreshToday() {
+  const now = new Date();
+  todayDate = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  todayIndex = (now.getDay() + 6) % 7;
+  currentMonday = todayDate - todayIndex * dayMs;
+}
+refreshToday();
+const isoDate = date => new Date(date).toISOString().slice(0, 10);
+const titleByView = {today:'Сегодня', study:'График', journal:'Личный дневник'};
+const landing = document.querySelector('#landing');
+const workspace = document.querySelector('#workspace');
+const content = document.querySelector('#view-content');
+const week = document.querySelector('#week');
+const weekRange = document.querySelector('#week-range');
+const title = document.querySelector('#view-title');
+const status = document.querySelector('#status');
+const notice = document.querySelector('#notice');
+const undoDelete = document.querySelector('#undo-delete');
+let selectedMonday = currentMonday;
+let selectedDay = todayIndex;
+let editor = null;
+let view = null;
+let message = '';
+let noticeTimer;
+let noticeExit;
+let savedNoteIndex = null;
+let deletedNote = null;
+let eventToFocus = '';
+let notes = loadNotes();
+let notesChangedElsewhere = false;
+
+const initialEvents = days.map(day => day.events);
+let deletedLesson = null;
+let editingLesson = null;
+const lessonDialog = document.querySelector('.schedule-dialog');
+const lessonForm = document.querySelector('#lesson-form');
+lessonForm.elements.weekday.replaceChildren(...days.map((day, i) => new Option(day.weekday, i)));
+
+function readSchedule(key) {
+  try {
+    const saved = JSON.parse(diaryStore.getItem(key));
+    const ids = new Set();
+    if (Array.isArray(saved) && saved.length === days.length && saved.every(list => Array.isArray(list) && list.every(item => {
+      if (!item || typeof item.id !== 'string' || !/^[a-zA-Z0-9-]+$/.test(item.id) || ids.has(item.id) ||
+          typeof item.title !== 'string' || typeof item.detail !== 'string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(item.time)) return false;
+      ids.add(item.id);
+      return true;
+    }))) return saved;
+  } catch {}
+  return null;
+}
+
+function loadSchedule() {
+  const lists = readSchedule(weeklySchedulePrefix + isoDate(selectedMonday)) ?? readSchedule(scheduleKey) ?? initialEvents;
+  lists.forEach((list, i) => { days[i].events = list; });
+}
+loadSchedule();
+
+function findLesson(id) {
+  const day = days.findIndex(item => item.events.some(lesson => lesson.id === id));
+  return day < 0 ? null : {day, lesson:days[day].events.find(item => item.id === id)};
+}
+
+async function writeLesson(id, day, lesson) {
+  const lists = days.map(item => item.events.filter(event => event.id !== id));
+  if (lesson) {
+    lists[day].push(lesson);
+    lists[day].sort((a,b) => a.time.localeCompare(b.time));
+  }
+  try { diaryStore.setItem(weeklySchedulePrefix + isoDate(selectedMonday), JSON.stringify(lists)); await DiaryVault.flush(); }
+  catch { return false; }
+  lists.forEach((list,i) => { days[i].events = list; });
+  return true;
+}
+
+function openLesson(id) {
+  const found = findLesson(id);
+  editingLesson = id || null;
+  lessonForm.reset();
+  lessonForm.querySelector('[role=alert]').hidden = true;
+  lessonForm.elements.lesson.setCustomValidity('');
+  document.querySelector('#lesson-heading').textContent = found ? 'Изменить занятие' : 'Добавить занятие';
+  lessonForm.elements.lesson.value = found?.lesson.title || '';
+  lessonForm.elements.time.value = found?.lesson.time || '09:00';
+  lessonForm.elements.detail.value = found?.lesson.detail || '';
+  for (const [i, option] of [...lessonForm.elements.weekday.options].entries()) {
+    option.textContent = days[i].weekday + ', ' + dateFormat.format(selectedMonday + i * dayMs);
+  }
+  lessonForm.elements.weekday.value = found?.day ?? selectedDay;
+  lessonDialog.showModal();
+  lessonForm.elements.lesson.focus();
+}
+
+lessonForm.querySelector('[data-close-lesson]').onclick = () => lessonDialog.close();
+lessonForm.elements.lesson.oninput = () => lessonForm.elements.lesson.setCustomValidity('');
+lessonForm.onsubmit = async event => {
+  event.preventDefault();
+  const field = lessonForm.elements.lesson;
+  if (!field.value.trim()) {
+    field.setCustomValidity('Введите название занятия.');
+    field.reportValidity();
+    return;
+  }
+  loadSchedule();
+  const existing = findLesson(editingLesson);
+  const day = Number(lessonForm.elements.weekday.value);
+  const id = editingLesson || crypto.randomUUID();
+  const lesson = {...existing?.lesson, id, title:field.value.trim(), time:lessonForm.elements.time.value, detail:lessonForm.elements.detail.value.trim()};
+  const missing = editingLesson && !existing;
+  if (lessonForm.inert) return;
+  lessonForm.inert = true;
+  const written = !missing && await writeLesson(id, day, lesson);
+  lessonForm.inert = false;
+  if (!lessonDialog.open) {
+    if (written) render();
+    return;
+  }
+  if (!written) {
+    const error = lessonForm.querySelector('[role=alert]');
+    error.textContent = missing ? 'Это занятие уже удалено. Закройте редактор.' : 'Браузер не смог сохранить расписание.';
+    error.hidden = false;
+    return;
+  }
+  message = editingLesson ? 'Занятие изменено.' : 'Занятие добавлено.';
+  selectedDay = day;
+  lessonDialog.close();
+  render();
+  content.querySelector('[data-change-lesson="' + id + '"]').focus();
+};
+
+async function removeLesson(id) {
+  loadSchedule();
+  const found = findLesson(id);
+  if (!found) { render(); return; }
+  if (!await writeLesson(id, found.day, null)) {
+    message = 'Браузер не смог удалить занятие.';
+    renderNotice(); return;
+  }
+  deletedLesson = {...found, monday:selectedMonday};
+  deletedNote = null;
+  message = 'Занятие «' + found.lesson.title + '» удалено.';
+  renderNotice(true);
+  render();
+  undoDelete.focus();
+}
+
+function loadNotes() {
+  try {
+    const saved = JSON.parse(diaryStore.getItem(storageKey) || '[]');
+    if (!Array.isArray(saved)) return [];
+    const valid = saved.filter(note => note && Number.isInteger(note.day) && note.day >= 0 && note.day < days.length && typeof note.title === 'string' && typeof note.body === 'string');
+    if (valid.every(note => note.week)) return valid;
+    // Older entries used weekday indices only. Keep them on the first calendar week they are opened in.
+    const dated = valid.map(note => note.week ? note : {...note, week:isoDate(currentMonday)});
+    if (!DiaryVault.enabled()) {
+      try { diaryStore.setItem(storageKey, JSON.stringify(dated)); } catch {}
+    }
+    return dated;
+  } catch {
+    return [];
+  }
+}
+
+function escapeText(value) {
+  const element = document.createElement('span');
+  element.textContent = value;
+  return element.innerHTML;
+}
+
+function icon(name, warm = false) {
+  return '<span class="iconbox' + (warm ? ' warm' : '') + '"><svg aria-hidden="true"><use href="#' + name + '"/></svg></span>';
+}
+
+function eventsPanel(day) {
+  const rows = day.events.map(event => {
+    const action = '<button class="btn ' + (event.featured ? '' : 'quiet ') + 'event-action" type="button" data-event="' + event.id + '">Записать впечатление</button>';
+    return '<li class="row' + (event.featured ? ' focus' : '') + '"><time class="time">' + escapeText(event.time) + '</time><div><p class="event-name' + (event.featured ? ' main' : '') + '">' + escapeText(event.title) + '</p><p class="event-sub">' + escapeText(event.detail) + '</p>' + action + '<div class="lesson-actions"><button type="button" class="link" data-change-lesson="' + event.id + '">Изменить</button><button type="button" class="link" data-remove-lesson="' + event.id + '">Удалить занятие</button></div></div></li>';
+  }).join('');
+  return '<section class="panel"><div class="panel-head"><h2>Расписание</h2><button class="link schedule-action" type="button" data-add-lesson>Добавить занятие</button></div>' +
+    (rows ? '<ul class="rows">' + rows + '</ul>' : '<p class="empty">На этот день занятий нет.</p>') + '</section>';
+}
+
+function gradePanel(items) {
+  const rows = items.map(item =>
+    '<li class="task"><div><p class="task-title">' + escapeText(item.title) + '</p><p class="task-meta">' +
+    escapeText(item.subject) + ' · ' + escapeText(item.grade) + '</p></div></li>'
+  ).join('');
+  return '<section class="panel"><div class="panel-head"><h2>Оценки</h2></div>' +
+    (rows ? '<ul class="rows">' + rows + '</ul>' : '<p class="empty">За этот день оценок нет.</p>') + '</section>';
+}
+
+function noteList() {
+  const monday = isoDate(selectedMonday);
+  const rows = notes.map((note, index) => ({ note, index })).filter(({note}) => note.week === monday && note.day === selectedDay).reverse();
+  if (!rows.length) return '<p class="empty">За этот день записей пока нет.</p>';
+  return rows.map(({note,index}) => '<article class="note' + (savedNoteIndex === index ? ' just-saved' : '') + '"><h3>' + escapeText(note.title) + '</h3>' +
+    (note.event ? '<p class="note-meta">О событии «' + escapeText(findLesson(note.eventId)?.lesson.title ?? note.event) + '»' +
+      (findLesson(note.eventId) ? ' · <button class="link" type="button" data-event-ref="' + escapeText(note.eventId).replaceAll('"', '&quot;') + '">К расписанию</button>' : '') + '</p>' : '') +
+    '<p class="note-text">' + escapeText(note.body) + '</p><div class="note-actions">' +
+    '<button class="link" type="button" data-edit="' + index + '">Редактировать</button>' +
+    (editor ? '' : '<button class="link delete-note" type="button" data-delete="' + index + '">Удалить</button>') +
+    '</div></article>').join('');
+}
+
+function journalPanel() {
+  return '<section class="panel"><div class="panel-head"><h2>Записи за день</h2>' + (!editor ? '<button class="link" type="button" data-new>Новая запись</button>' : '') + '</div>' + noteList() + '</section>';
+}
+
+function editorPanel() {
+  return '<section class="panel"><div class="panel-head"><h2>' + (editor.index === null ? 'Новая запись' : 'Редактировать запись') + '</h2>' + icon('pen') + '</div>' +
+    (editor.event ? '<p class="note-meta">О событии «' + escapeText(editor.event) + '»</p>' : '') +
+    '<form class="editor" id="editor" style="margin-top:14px"><label>Заголовок<input name="title" maxlength="100" placeholder="Например, После разбора" required></label>' +
+    '<label>Запись<textarea name="body" maxlength="3500" placeholder="Как прошёл день?" required></textarea></label>' +
+    '<div class="actions"><button class="btn" type="submit">Сохранить запись</button><button class="btn quiet" type="button" data-cancel>Отмена</button></div>' +
+    '<p class="hint">Запись хранится в этом браузере.</p><p class="hint error" id="save-error" role="alert" hidden></p></form></section>';
+}
+
+function render(weekDirection = 0) {
+  if (!editor && notesChangedElsewhere) {
+    notes = loadNotes();
+    notesChangedElsewhere = false;
+  }
+  const day = days[selectedDay];
+  workspace.dataset.view = view;
+  const selectedDate = selectedMonday + selectedDay * dayMs;
+  document.querySelector('#date-caption').textContent = day.weekday + ', ' + dateFormat.format(selectedDate);
+  title.textContent = view === 'today' && selectedDate !== todayDate ? 'День' : titleByView[view];
+  weekRange.textContent = rangeFormat.formatRange(selectedMonday, selectedMonday + 6 * dayMs);
+  renderNotice();
+  weekDates.querySelectorAll('[data-day]').forEach((button, index) => {
+    const date = selectedMonday + index * dayMs;
+    const calendarDay = button.querySelector('time');
+    calendarDay.dateTime = isoDate(date);
+    calendarDay.textContent = new Date(date).getUTCDate();
+    button.setAttribute('aria-label', days[index].weekday + ', ' + dateFormat.format(date));
+    button.setAttribute('aria-pressed', String(selectedDay === index));
+    if (date === todayDate) button.setAttribute('aria-current', 'date');
+    else button.removeAttribute('aria-current');
+  });
+  moveWeekLens(weekDates.querySelector('[aria-pressed=true]'), true, weekDirection);
+  if (view === 'journal') {
+    content.innerHTML = editor ? '<div class="work-grid">' + editorPanel() + journalPanel() + '</div>' : '<div class="work-grid">' + journalPanel() + '</div>';
+    if (editor) {
+      const form = document.querySelector('#editor');
+      form.elements.title.value = editor.title;
+      form.elements.body.value = editor.body;
+      form.elements[editor.event ? 'body' : 'title'].focus();
+    }
+    return;
+  }
+  if (view === 'today') {
+    content.innerHTML = overviewMarkup(day);
+    return;
+  }
+  const second = taskPanel() + gradePanel(day.grades);
+  content.innerHTML = '<div class="work-grid">' + eventsPanel(day) + '<div class="side">' + second + '</div></div>';
+}
+
+function clearNotice() {
+  clearTimeout(noticeTimer);
+  noticeExit?.cancel();
+  noticeExit = null;
+  if (document.activeElement === undoDelete) title.focus({preventScroll:true});
+  notice.hidden = true;
+  undoDelete.hidden = true;
+  status.textContent = '';
+  deletedNote = deletedLesson = null;
+}
+
+function renderNotice(canUndo = false) {
+  // Consume each message once. Redrawing the day must not restart its timer.
+  if (!message) return;
+  clearTimeout(noticeTimer);
+  noticeExit?.cancel();
+  noticeExit = null;
+  if (!canUndo) deletedNote = deletedLesson = null;
+  status.textContent = message;
+  message = '';
+  undoDelete.hidden = !canUndo;
+  notice.hidden = false;
+  noticeTimer = setTimeout(() => {
+    if (reducedMotion.matches) return clearNotice();
+    const exit = notice.animate([
+      {opacity:1, transform:'translateX(-50%)'},
+      {opacity:0, transform:'translate(-50%, 6px)'}
+    ], {duration:180, easing:'ease-in', fill:'forwards'});
+    noticeExit = exit;
+    exit.onfinish = () => { if (noticeExit === exit) clearNotice(); };
+  }, canUndo ? 8000 : 2500);
+}
+
+async function persistNotes(next) {
+  if (notesChangedElsewhere) {
+    alert('Записи изменились в другой вкладке. Скопируйте свой текст и обновите страницу.');
+    return false;
+  }
+  try {
+    diaryStore.setItem(storageKey, JSON.stringify(next));
+    await DiaryVault.flush();
+  } catch {
+    return false;
+  }
+  notes = next;
+  return true;
+}
+
+async function deleteNote(index) {
+  const note = notes[index];
+  if (!note || editor) return;
+  const next = [...notes];
+  next.splice(index, 1);
+  if (!await persistNotes(next)) {
+    message = 'Не удалось удалить запись. Проверьте настройки хранения данных.';
+    renderNotice();
+    return;
+  }
+  deletedLesson = null;
+  deletedNote = {note, index};
+  message = 'Запись удалена.';
+  renderNotice(true);
+  render();
+  undoDelete.focus();
+}
+
+undoDelete.addEventListener('click', async () => {
+  if (deletedLesson && !editor) {
+    const {day, lesson, monday} = deletedLesson;
+    const previousMonday = selectedMonday;
+    selectedMonday = monday;
+    loadSchedule();
+    if (!await writeLesson(lesson.id, day, lesson)) {
+      selectWeek(previousMonday);
+      message = 'Браузер не смог восстановить занятие.';
+      renderNotice(true); return;
+    }
+    deletedLesson = null;
+    selectedDay = day;
+    message = 'Занятие восстановлено.';
+    if (view === 'study' || view === 'today') {
+      render();
+      content.querySelector('[data-change-lesson="' + lesson.id + '"]').focus();
+    } else { eventToFocus = lesson.id; location.hash = 'study'; }
+    return;
+  }
+  if (!deletedNote || editor) return;
+  const {note,index} = deletedNote;
+  const next = [...notes];
+  next.splice(index, 0, note);
+  if (!await persistNotes(next)) {
+    message = 'Не удалось восстановить запись. Проверьте настройки хранения данных.';
+    renderNotice(true);
+    return;
+  }
+  deletedNote = null;
+  selectWeek(Date.parse(note.week));
+  selectedDay = note.day;
+  message = 'Запись восстановлена.';
+  if (view === 'study') { location.hash = 'journal'; return; }
+  render();
+  (content.querySelector('[data-edit="' + index + '"]') || title).focus();
+});
+
+function route() {
+  const next = location.hash.slice(1);
+  const cover = next === 'about' || next === 'story';
+  view = cover ? null : Object.hasOwn(titleByView, next) ? next : 'today';
+  if (!next || next === 'home') {
+    selectWeek(currentMonday);
+    selectedDay = todayIndex;
+  }
+  document.body.dataset.page = view || 'cover';
+  document.querySelector('#open-planner').hidden = cover;
+  landing.hidden = Boolean(view);
+  workspace.hidden = !view;
+  document.querySelectorAll('nav a[data-view]').forEach(link => {
+    if (link.dataset.view === view) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+  updateNavLens();
+  if (view !== 'journal') editor = null;
+  if (next === 'story') {
+    document.querySelector('#story').scrollIntoView({behavior:reducedMotion.matches ? 'instant' : 'smooth'});
+  } else {
+    window.scrollTo(0, 0);
+  }
+  syncFilm();
+  if (view) {
+    render();
+    if (eventToFocus && view === 'study') {
+      const target = [...content.querySelectorAll('[data-event]')].find(button => button.dataset.event === eventToFocus);
+      target?.focus();
+      eventToFocus = '';
+    } else if (!editor && next) {
+      title.focus({preventScroll:true});
+    }
+  }
+}
+
+function openEditor(event = '', index = null, eventId = '') {
+  const note = index === null ? null : notes[index];
+  editor = {index, event, eventId, title:note?.title ?? (event ? 'После занятия' : ''), body:note?.body ?? ''};
+  if (event === 'Разбор примеров' && !note) editor.title = 'После разбора';
+  clearNotice();
+  if (view === 'journal') render();
+  else location.hash = 'journal';
+}
+
+function selectWeek(monday) {
+  if (selectedMonday === monday) return;
+  selectedMonday = monday;
+  loadSchedule();
+}
+
+week.addEventListener('click', event => {
+  const button = event.target.closest('[data-day]');
+  if (!button) return;
+  const day = Number(button.dataset.day);
+  if (day === selectedDay) return;
+  showDate(selectedMonday, day, Math.sign(day - selectedDay));
+});
+
+document.querySelector('.week-controls').addEventListener('click', event => {
+  const button = event.target.closest('[data-shift-week]');
+  if (!button) return;
+  const direction = Number(button.dataset.shiftWeek);
+  showDate(selectedMonday + direction * 7 * dayMs, selectedDay, direction);
+});
+
+function showDate(monday, day, direction) {
+  if (editor && !window.confirm('Закрыть редактор и выбрать другой день?')) return;
+  const weekDirection = Math.sign(monday - selectedMonday);
+  const oldDates = weekDirection && !reducedMotion.matches ? weekDates.cloneNode(true) : null;
+  const outgoing = !editor && !reducedMotion.matches ? content.firstElementChild : null;
+  selectWeek(monday);
+  selectedDay = day;
+  editor = null;
+  if (undoDelete.hidden) clearNotice();
+  render(weekDirection);
+  if (oldDates) slideWeekDates(oldDates, weekDirection);
+
+  if (outgoing) {
+    const incoming = content.firstElementChild;
+    outgoing.classList.add('day-exit');
+    outgoing.inert = true;
+    outgoing.setAttribute('aria-hidden', 'true');
+    content.append(outgoing);
+    const motion = {duration:260, easing:'cubic-bezier(.2,.65,.3,1)'};
+    outgoing.animate([
+      {opacity:1, transform:'translateX(0)'},
+      {opacity:0, transform:'translateX(' + (-12 * direction) + 'px)'}
+    ], {...motion, duration:150}).onfinish = () => outgoing.remove();
+    const surface = getComputedStyle(incoming).display === 'contents' ? content : incoming;
+    surface.animate([
+      {opacity:0, transform:'translateX(' + (12 * direction) + 'px)'},
+      {opacity:1, transform:'translateX(0)'}
+    ], motion);
+  }
+}
+
+document.querySelectorAll('a[href="#today"]').forEach(link => link.addEventListener('click', event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const previousToday = todayDate;
+  refreshToday();
+  if (view === 'today') {
+    event.preventDefault();
+    window.scrollTo({top:0, behavior:reducedMotion.matches ? 'instant' : 'smooth'});
+    if (selectedMonday !== currentMonday || selectedDay !== todayIndex) {
+      showDate(currentMonday, todayIndex, Math.sign(todayDate - selectedMonday - selectedDay * dayMs));
+    } else if (previousToday !== todayDate) render();
+  } else {
+    selectWeek(currentMonday);
+    selectedDay = todayIndex;
+  }
+}));
+
+content.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  if (button.hasAttribute('data-open-day')) {
+    const index = Number(button.dataset.openDay);
+    if (index !== selectedDay) showDate(selectedMonday, index, Math.sign(index - selectedDay));
+    if (button.hasAttribute('data-show-classes')) {
+      eventToFocus = days[index].events[0]?.id || '';
+      location.hash = 'study';
+    }
+    return;
+  }
+  if (button.matches('[data-add-lesson]')) openLesson(null);
+  if (button.matches('[data-change-lesson]')) openLesson(button.dataset.changeLesson);
+  if (button.matches('[data-remove-lesson]')) removeLesson(button.dataset.removeLesson);
+  if (button.matches('[data-event]')) {
+    const studyEvent = days[selectedDay].events.find(item => item.id === button.dataset.event);
+    openEditor(studyEvent.title, null, studyEvent.id);
+  }
+  if (button.matches('[data-event-ref]')) {
+    const found = findLesson(button.dataset.eventRef);
+    if (!found) { render(); return; }
+    selectedDay = found.day;
+    eventToFocus = button.dataset.eventRef;
+    location.hash = 'study';
+  }
+  if (button.matches('[data-new]')) openEditor();
+  if (button.matches('[data-delete]')) deleteNote(Number(button.dataset.delete));
+  if (button.matches('[data-edit]')) {
+    const index = Number(button.dataset.edit);
+    const saved = notes[index];
+    const eventName = findLesson(saved.eventId)?.lesson.title ?? saved.event;
+    openEditor(eventName, index, saved.eventId);
+  }
+  if (button.matches('[data-cancel]')) {
+    editor = null;
+    render();
+    content.querySelector('[data-new]')?.focus();
+  }
+});
+
+content.addEventListener('submit', async event => {
+  event.preventDefault();
+  const form = event.target;
+  if (form.inert || !editor) return;
+  const draft = editor;
+  const note = {week:isoDate(selectedMonday),day:selectedDay,event:editor.event,eventId:editor.eventId,title:form.elements.title.value.trim(),body:form.elements.body.value.trim()};
+  const error = document.querySelector('#save-error');
+  if (!note.title || !note.body) {
+    error.textContent = 'Введите заголовок и текст записи.';
+    error.hidden = false;
+    form.elements[note.title ? 'body' : 'title'].focus();
+    return;
+  }
+  const next = [...notes];
+  if (editor.index === null) next.push(note);
+  else next[editor.index] = note;
+  form.inert = true;
+  const saved = await persistNotes(next);
+  form.inert = false;
+  if (!form.isConnected || editor !== draft) {
+    if (view && !editor) render();
+    return;
+  }
+  if (!saved) {
+    error.textContent = 'Браузер не смог сохранить запись. Скопируйте текст и проверьте настройки хранения данных.';
+    error.hidden = false;
+    return;
+  }
+  savedNoteIndex = editor.index ?? next.length - 1;
+  editor = null;
+  message = 'Запись сохранена.';
+  render();
+  savedNoteIndex = null;
+  content.querySelector('[data-new]')?.focus();
+});
+
+/* Navigation responds immediately. Pointer changes can glide between sections. */
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const navigation = document.querySelector('.diary-nav');
+const navLens = navigation.querySelector('.nav-lens');
+const waveEdge = navigation.querySelector('#nav-wave-shape');
+let waveFrame = 0;
+let waveCenter = null;
+let waveTarget = null;
+
+function drawNavWave(center, stretch = 0) {
+  waveCenter = center;
+  const width = navigation.clientWidth;
+  const base = navigation.clientHeight - 4;
+  const crest = 4;
+  const shoulder = 29 + stretch;
+  const left = Math.min(shoulder, center - 12);
+  const right = Math.min(shoulder, width - 12 - center);
+  waveEdge.setAttribute('d', [
+    'M 12', base, 'H', center - left,
+    'C', center - left * .38, base, center - left * .9, crest, center, crest,
+    'C', center + right * .9, crest, center + right * .38, base, center + right, base,
+    'H', width - 12
+  ].join(' '));
+  navLens.style.transform = 'translateX(' + (center - navLens.offsetWidth / 2) + 'px) scaleX(' + (1 + stretch / 34) + ')';
+  navLens.classList.add('visible');
+}
+
+function updateNavLens(animate = true, preview = null) {
+  const active = preview || navigation.querySelector('[aria-current]') || navigation.querySelector('[data-view="today"]');
+  const target = active.offsetLeft + active.offsetWidth / 2;
+  if (animate && target === waveTarget) return;
+  cancelAnimationFrame(waveFrame);
+  waveTarget = target;
+  navigation.setAttribute('data-wave', '');
+  const from = waveCenter;
+  if (from === null || !animate || reducedMotion.matches || Math.abs(target - from) < .5) {
+    drawNavWave(target);
+    return;
+  }
+  const start = performance.now();
+  function frame(now) {
+    const progress = Math.min(1, (now - start) / 420);
+    const eased = 1 - (1 - progress) ** 3;
+    drawNavWave(from + (target - from) * eased, Math.sin(Math.PI * progress) * 7);
+    if (progress < 1) waveFrame = requestAnimationFrame(frame);
+  }
+  waveFrame = requestAnimationFrame(frame);
+}
+
+navigation.addEventListener('pointerover', event => {
+  const link = event.target.closest('a[data-view]');
+  if (link && event.pointerType === 'mouse') updateNavLens(true, link);
+});
+navigation.addEventListener('pointerleave', () => updateNavLens());
+
+let pointerNavigation = false;
+document.addEventListener('pointerdown', () => { pointerNavigation = true; });
+document.addEventListener('keydown', () => { pointerNavigation = false; });
+
+week.innerHTML = '<span class="week-backdrop" data-glisse-backdrop aria-hidden="true"></span>' +
+  '<span class="week-lens nav-lens" data-optic aria-hidden="true"></span><div class="week-dates">' +
+  days.map((item, index) => '<button class="day" type="button" data-day="' + index +
+    '"><span>' + item.short + '</span><time></time></button>').join('') + '</div>';
+const weekDates = week.querySelector('.week-dates');
+const weekLens = week.querySelector('.week-lens');
+let weekFlight = null;
+let weekTarget = '';
+let dateFlight = null;
+function slideWeekDates(oldDates, direction) {
+  const style = getComputedStyle(weekDates);
+  const from = {transform:style.transform, opacity:style.opacity};
+  dateFlight?.cancel();
+  week.querySelector('.dates-leaving')?.remove();
+  oldDates.classList.add('dates-leaving');
+  oldDates.inert = true;
+  oldDates.setAttribute('aria-hidden', 'true');
+  oldDates.querySelectorAll('button').forEach(button => {
+    button.removeAttribute('data-day');
+    button.removeAttribute('aria-pressed');
+  });
+  week.append(oldDates);
+  const motion = {duration:420, easing:'cubic-bezier(.22,.58,.29,1)'};
+  const travel = Math.min(weekDates.offsetWidth * .19, 132) * direction;
+  const shift = distance => 'translateX(' + distance + 'px)';
+  oldDates.animate([from, {transform:shift(travel), opacity:0}], {...motion, duration:260})
+    .onfinish = () => oldDates.remove();
+  dateFlight = weekDates.animate([
+    {transform:shift(-travel), opacity:0},
+    {transform:shift(0), opacity:1}
+  ], motion);
+}
+
+function moveWeekLens(active, animate = true, weekDirection = 0) {
+  if (!active || !weekLens.offsetWidth) return;
+  const lensWidth = weekLens.offsetWidth;
+  const origin = week.getBoundingClientRect().left + week.clientLeft;
+  const from = weekLens.getBoundingClientRect();
+  // Measure the resting position even when the date strip is gliding.
+  const target = {left:origin + weekDates.offsetLeft + active.offsetLeft, width:active.offsetWidth};
+  const transform = (left, width) => 'translateX(' + (left - origin) + 'px) scaleX(' + width / lensWidth + ')';
+  const destination = transform(target.left, target.width);
+  if (destination === weekTarget && animate && !weekDirection) return;
+
+  weekFlight?.cancel();
+  weekLens.style.transform = destination;
+  weekLens.classList.add('visible');
+  if (weekTarget && animate && !reducedMotion.matches) {
+    const delta = target.left - from.left;
+    const stretch = weekDirection ? Math.min(target.width * .24, 24) : Math.min(Math.abs(delta) * .15, target.width * .32);
+    const offset = weekDirection ? weekDirection * target.width * .32 - stretch / 2 : (delta < 0 ? -stretch : 0);
+    const middle = Math.max(origin, Math.min(origin + week.clientWidth - target.width - stretch, from.left + delta * .56 + offset));
+    weekFlight = weekLens.animate([
+      {transform:transform(from.left, from.width)},
+      {transform:transform(middle, target.width + stretch), offset:.47},
+      {transform:destination}
+    ], {duration:480, easing:'cubic-bezier(.25,.55,.3,1)'});
+  }
+  weekTarget = destination;
+}
+new ResizeObserver(([entry]) => {
+  if (entry.contentRect.width > 0) {
+    const active = week.querySelector('[aria-pressed=true]');
+    if (active) moveWeekLens(active);
+  }
+}).observe(week);
+new ResizeObserver(() => updateNavLens(false)).observe(navigation);
+
+/* Cinematic layer: guarded by visibility, pause, and the system motion setting. */
+const film = document.querySelector('#hero-film');
+const filmButton = document.querySelector('#motion-toggle');
+const scene = document.querySelector('#story');
+const sceneNote = document.querySelector('#scroll-note');
+const sceneLine = document.querySelector('.scene-line');
+let manualPause = false;
+let heroVisible = true;
+let sceneFrame = 0;
+let revealWorkspace = false;
+
+function syncFilm() {
+  const allowed = !view && !reducedMotion.matches && !document.hidden && heroVisible;
+  if (!allowed || manualPause) {
+    film.pause();
+    return;
+  }
+  if (!film.getAttribute('src')) film.src = 'assets/amethyst-motion.mp4';
+  film.play().catch(() => {});
+}
+film.addEventListener('playing', () => {
+  filmButton.hidden = false;
+  filmButton.querySelector('span').textContent = 'Пауза фона';
+  filmButton.querySelector('use').setAttribute('href','#pause');
+});
+filmButton.addEventListener('click', () => {
+  manualPause = !manualPause;
+  if (manualPause) {
+    filmButton.querySelector('span').textContent = 'Продолжить фон';
+    filmButton.querySelector('use').setAttribute('href','#play');
+  }
+  syncFilm();
+});
+const filmObserver = new IntersectionObserver(([entry]) => {
+  heroVisible = entry.isIntersecting;
+  syncFilm();
+},{threshold:.12});
+filmObserver.observe(document.querySelector('.hero'));
+document.addEventListener('visibilitychange',syncFilm);
+reducedMotion.addEventListener('change',() => {
+  syncFilm(); drawScene(); updateNavLens(false);
+  dateFlight?.cancel();
+  week.querySelector('.dates-leaving')?.remove();
+  moveWeekLens(week.querySelector('[aria-pressed=true]'), false);
+});
+
+function drawScene() {
+  sceneFrame = 0;
+  if (view || reducedMotion.matches) {
+    sceneNote.style.transform = '';
+    sceneNote.style.opacity = '';
+    sceneLine.style.transform = '';
+    return;
+  }
+  const sceneBox = scene.getBoundingClientRect();
+  if (sceneBox.top > innerHeight * 1.2 || sceneBox.bottom < 0) return;
+  const p = Math.max(0,Math.min(1,(innerHeight * .62 - sceneBox.top) / (innerHeight * .72)));
+  const eased = 1 - (1-p)**3;
+  sceneNote.style.transform = 'translateY(' + (8 * (1-eased)) + 'px)';
+  sceneNote.style.opacity = .72 + eased * .28;
+  sceneLine.style.transform = 'scaleY(' + (.28 + eased * .72) + ')';
+}
+function requestScene() {
+  if (!sceneFrame && !view) sceneFrame = requestAnimationFrame(drawScene);
+}
+addEventListener('scroll',requestScene,{passive:true});
+addEventListener('resize',() => { updateNavLens(false); requestScene(); });
+
+window.addEventListener('storage', event => {
+  if (event.key === storageKey || event.key === null) {
+    deletedNote = null;
+    if (editor) notesChangedElsewhere = true;
+    else {
+      notes = loadNotes();
+      notesChangedElsewhere = false;
+      if (view) render();
+    }
+  }
+  if (event.key === scheduleKey || event.key === weeklySchedulePrefix + isoDate(selectedMonday) || event.key === null) {
+    loadSchedule();
+    if (view && !editor && !lessonDialog.open) render();
+  }
+});
+
+window.addEventListener('hashchange', () => {
+  if (undoDelete.hidden) clearNotice();
+  revealWorkspace = !view && pointerNavigation;
+  route();
+  if (view && revealWorkspace && !reducedMotion.matches) {
+    workspace.animate([{transform:'translateY(7px)',opacity:.86},{transform:'translateY(0)',opacity:1}],
+      {duration:220,easing:'cubic-bezier(.23,1,.32,1)'});
+  }
+  requestScene();
+});
+route();
+requestScene();
+if (!view && !reducedMotion.matches) document.querySelector('.optic-frame').classList.add('surfacing');
+</script>
+<script src="assets/planner.js"></script>
+<script src="assets/backup.js"></script>
+<script src="assets/transfer.js"></script>
+<script src="assets/install.js"></script>
+<script src="assets/privacy.js"></script>
+<script defer src="assets/glass.js?v=4"></script>
+</body>
+</html>
