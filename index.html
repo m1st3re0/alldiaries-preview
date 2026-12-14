@@ -139,8 +139,8 @@ nav a:hover{border-radius:999px;background:#ffffff16}
 <link rel="stylesheet" href="assets-v6/planner.css">
 <link rel="stylesheet" href="assets-v6/transfer.css">
 <link rel="stylesheet" href="assets-v6/privacy.css">
-<link rel="stylesheet" href="assets-v6/appearance.css?v=8">
-<script src="assets-v6/appearance.js?v=8"></script>
+<link rel="stylesheet" href="assets-v6/appearance.css?v=9">
+<script src="assets-v6/appearance.js?v=9"></script>
 <script src="assets-v6/vault.js"></script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -246,11 +246,19 @@ if (location.protocol !== 'file:') {
     <label><input type="radio" name="background" value="mountains"><span>Горы</span></label>
     <label><input type="radio" name="background" value="dunes"><span>Дюны</span></label>
     <label><input type="radio" name="background" value="solid"><span>Однотонный</span></label>
+    <label><input type="radio" name="background" value="photo" disabled><span>Моё фото</span></label>
+   </div><div class="appearance-extra">
+    <label>Загрузить фото<input type="file" id="appearance-photo" accept="image/jpeg,image/png,image/webp,image/avif" disabled></label>
+    <button type="button" id="appearance-remove" hidden>Удалить фото</button>
    </div></fieldset>
    <fieldset><legend>Цвет</legend><div class="appearance-options">
     <label><input type="radio" name="palette" value="amethyst"><span><i style="--sample:#d6b6f5"></i>Аметист</span></label>
     <label><input type="radio" name="palette" value="blue"><span><i style="--sample:#b6dff5"></i>Синий</span></label>
     <label><input type="radio" name="palette" value="amber"><span><i style="--sample:#ffd298"></i>Янтарный</span></label>
+    <label><input type="radio" name="palette" value="custom"><span>Свой цвет</span></label>
+   </div><div class="appearance-extra">
+    <label>Палитра RGB<input type="color" id="appearance-rgb" value="#80b9ed"></label>
+    <label>HEX<input type="text" id="appearance-hex" maxlength="7" spellcheck="false" autocomplete="off"></label>
    </div></fieldset>
    <p role="status"></p>
   </details>

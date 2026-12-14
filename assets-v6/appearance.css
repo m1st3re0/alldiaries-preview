@@ -26,9 +26,8 @@
   --violet-bg: #91551c; --theme-glow: #ef9e4a; --scene-hue: 124deg;
 }
 :root[data-palette]:not([data-palette=amethyst]) body { background: var(--bg); color: var(--ink); }
-:root[data-palette]:not([data-palette=amethyst]) body::before,
 :root[data-palette]:not([data-palette=amethyst]) .week-lens::after,
-:root[data-palette]:not([data-palette=amethyst]) :is(.nav-backdrop,.week-backdrop,.hero-media,.nav-wave-glow,.nav-wave-edge) {
+:root[data-palette]:not([data-palette=amethyst]) :is(.nav-backdrop,.week-backdrop,.nav-wave-glow,.nav-wave-edge) {
   filter: hue-rotate(var(--scene-hue));
 }
 :root[data-palette]:not([data-palette=amethyst]) :is(.top,.overview .panel,.work-grid .panel,.week,#transfer-dialog,#privacy) {
@@ -50,8 +49,8 @@
 
 :root[data-background=mountains] { --wallpaper: url("mountains.webp"); }
 :root[data-background=dunes] { --wallpaper: url("dunes.webp"); }
-:root:is([data-background=mountains],[data-background=dunes]) body::before,
-:root:is([data-background=mountains],[data-background=dunes]) :is(.hero-media,.scroll-scene) {
+:root:is([data-background=mountains],[data-background=dunes],[data-background=photo]) body::before,
+:root:is([data-background=mountains],[data-background=dunes],[data-background=photo]) :is(.hero-media,.scroll-scene) {
   background: linear-gradient(90deg, #090a1650, #090a1699),
     linear-gradient(0deg,#060614b8,transparent 70%),
     var(--wallpaper) center / cover no-repeat, var(--bg);
@@ -76,3 +75,38 @@
 :root[data-palette]:not([data-palette=amethyst]) .diary-nav .nav-lens {
   filter: hue-rotate(var(--scene-hue));
 }
+
+:root[data-background=photo] { --wallpaper: var(--photo-wallpaper); }
+:root[data-palette=custom] {
+  --bg: color-mix(in srgb, #080b14 82%, var(--custom-color));
+  --inset: color-mix(in srgb, #080b14 76%, var(--custom-color));
+  --panel: color-mix(in srgb, var(--inset) 50%, transparent);
+  --ink: color-mix(in srgb, white 92%, var(--custom-color));
+  --secondary: color-mix(in srgb, white 72%, var(--custom-color));
+  --muted: var(--secondary);
+  --violet: color-mix(in srgb, white 52%, var(--custom-color));
+  --line: color-mix(in srgb, var(--violet) 28%, transparent);
+  --violet-bg: color-mix(in srgb, #101321 62%, var(--custom-color));
+  --theme-glow: color-mix(in srgb, white 24%, var(--custom-color));
+}
+:root[data-palette=custom] .diary-nav .nav-backdrop,
+:root[data-palette=custom] .week-backdrop {
+  background: linear-gradient(122deg,transparent 30%, var(--line) 33%,transparent 36%,transparent 63%,var(--line) 66%,transparent 69%),
+    linear-gradient(var(--violet-bg),var(--bg));
+}
+:root[data-palette=custom] .diary-nav .nav-lens,
+:root[data-palette=custom] .week-lens {
+  box-shadow: inset 0 0 12px var(--line), 0 0 12px var(--line);
+}
+:root[data-palette=custom] .week-lens::after { background: linear-gradient(165deg,var(--line),transparent); }
+.appearance-extra { display: flex; flex-wrap: wrap; gap: 8px; align-items: end; margin-top: 10px; }
+.appearance-extra label { display: grid; gap: 4px; font-size: 13px; color: var(--secondary); }
+#appearance-rgb, #appearance-hex {
+  height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 9px;
+  color: var(--ink); background: var(--inset); font: inherit;
+}
+#appearance-rgb { width: 65px; cursor: pointer; }
+#appearance-hex { width: 114px; }
+#appearance-photo { max-width: 100%; min-height: 44px; font: inherit; color: inherit; font-size: 13px; }
+#appearance-photo::file-selector-button { min-height: 40px; margin-right: 7px; background: var(--violet); color: var(--inset); border: 0; border-radius: 10px; padding: 6px 9px; font: inherit; }
+.appearance-options input:disabled + span { opacity: .48; cursor: default; }
