@@ -1,11 +1,13 @@
 const scope = self.registration.scope;
 const cachePrefix = `amethyst-dnevnik:${scope}:`;
-const cacheName = `${cachePrefix}v6`;
+const cacheName = `${cachePrefix}v7`;
 const index = new URL('index.html', scope).href;
 const film = new URL('assets-v6/amethyst-motion.mp4', scope).href;
 const assets = new Set([
   'manifest.webmanifest',
   'assets-v6/amethyst.css',
+  'assets-v6/appearance.js',
+  'assets-v6/appearance.css',
   'assets-v6/dashboard.css',
   'assets-v6/glass.css',
   'assets-v6/planner.css',

@@ -139,6 +139,8 @@ nav a:hover{border-radius:999px;background:#ffffff16}
 <link rel="stylesheet" href="assets-v6/planner.css">
 <link rel="stylesheet" href="assets-v6/transfer.css">
 <link rel="stylesheet" href="assets-v6/privacy.css">
+<link rel="stylesheet" href="assets-v6/appearance.css">
+<script src="assets-v6/appearance.js"></script>
 <script src="assets-v6/vault.js"></script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -236,6 +238,21 @@ if (location.protocol !== 'file:') {
 </main>
 <dialog id="transfer-dialog" aria-labelledby="transfer-title">
  <header><h2 id="transfer-title">Данные и установка</h2><button type="button" id="close-transfer" aria-label="Закрыть">×</button></header>
+ <section>
+  <details id="appearance">
+   <summary>Оформление</summary>
+   <fieldset><legend>Фон</legend><div class="appearance-options">
+    <label><input type="radio" name="background" value="frost"><span>Хвоя</span></label>
+    <label><input type="radio" name="background" value="solid"><span>Однотонный</span></label>
+   </div></fieldset>
+   <fieldset><legend>Цвет</legend><div class="appearance-options">
+    <label><input type="radio" name="palette" value="amethyst"><span><i style="--sample:#d6b6f5"></i>Аметист</span></label>
+    <label><input type="radio" name="palette" value="blue"><span><i style="--sample:#b6dff5"></i>Синий</span></label>
+    <label><input type="radio" name="palette" value="amber"><span><i style="--sample:#ffd298"></i>Янтарный</span></label>
+   </div></fieldset>
+   <p role="status"></p>
+  </details>
+ </section>
  <section id="privacy-panel">
   <h3>Защита дневника</h3>
   <p id="privacy-summary"></p>
@@ -1012,7 +1029,7 @@ let sceneFrame = 0;
 let revealWorkspace = false;
 
 function syncFilm() {
-  const allowed = !view && !reducedMotion.matches && !document.hidden && heroVisible;
+  const allowed = document.documentElement.dataset.background !== "solid" && !view && !reducedMotion.matches && !document.hidden && heroVisible;
   if (!allowed || manualPause) {
     film.pause();
     return;
@@ -1039,6 +1056,7 @@ const filmObserver = new IntersectionObserver(([entry]) => {
 },{threshold:.12});
 filmObserver.observe(document.querySelector('.hero'));
 document.addEventListener('visibilitychange',syncFilm);
+window.addEventListener('diaryappearancechange', syncFilm);
 reducedMotion.addEventListener('change',() => {
   syncFilm(); drawScene(); updateNavLens(false);
   dateFlight?.cancel();
