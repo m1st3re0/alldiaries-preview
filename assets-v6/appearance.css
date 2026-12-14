@@ -47,3 +47,32 @@
 :root[data-background=solid] .hero-media,
 :root[data-background=solid] .scroll-scene { background: var(--bg); filter: none; }
 :root[data-background=solid] :is(#hero-film,#motion-toggle) { display: none; }
+
+:root[data-background=mountains] { --wallpaper: url("mountains.webp"); }
+:root[data-background=dunes] { --wallpaper: url("dunes.webp"); }
+:root:is([data-background=mountains],[data-background=dunes]) body::before,
+:root:is([data-background=mountains],[data-background=dunes]) :is(.hero-media,.scroll-scene) {
+  background: linear-gradient(90deg, #090a1650, #090a1699),
+    linear-gradient(0deg,#060614b8,transparent 70%),
+    var(--wallpaper) center / cover no-repeat, var(--bg);
+  filter: none;
+  transform: none;
+}
+:root[data-background]:not([data-background=frost]) :is(#hero-film,#motion-toggle) { display: none; }
+:root[data-palette]:not([data-palette=amethyst]) .progress-ring {
+  background: conic-gradient(var(--violet) var(--completion), var(--line) 0);
+}
+:root[data-palette]:not([data-palette=amethyst]) .progress-ring b { background: var(--inset); }
+:root[data-palette]:not([data-palette=amethyst]) .load-track i { background: linear-gradient(var(--ink),var(--theme-glow)); }
+:root[data-palette]:not([data-palette=amethyst]) :is(.completion p,.summary-cell dt) { color: var(--secondary); }
+:root[data-palette]:not([data-palette=amethyst]) .diary-nav .nav-wave { stroke: var(--ink); }
+:root[data-palette]:not([data-palette=amethyst]) :is(.nav-wave-edge,.diary-nav a[aria-current] svg) {
+  filter: drop-shadow(0 0 3px var(--theme-glow));
+}
+:root[data-palette]:not([data-palette=amethyst]) .diary-nav .nav-wave-glow {
+  stroke: var(--theme-glow);
+  filter: blur(4px);
+}
+:root[data-palette]:not([data-palette=amethyst]) .diary-nav .nav-lens {
+  filter: hue-rotate(var(--scene-hue));
+}

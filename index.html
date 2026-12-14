@@ -139,8 +139,8 @@ nav a:hover{border-radius:999px;background:#ffffff16}
 <link rel="stylesheet" href="assets-v6/planner.css">
 <link rel="stylesheet" href="assets-v6/transfer.css">
 <link rel="stylesheet" href="assets-v6/privacy.css">
-<link rel="stylesheet" href="assets-v6/appearance.css">
-<script src="assets-v6/appearance.js"></script>
+<link rel="stylesheet" href="assets-v6/appearance.css?v=8">
+<script src="assets-v6/appearance.js?v=8"></script>
 <script src="assets-v6/vault.js"></script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -243,6 +243,8 @@ if (location.protocol !== 'file:') {
    <summary>Оформление</summary>
    <fieldset><legend>Фон</legend><div class="appearance-options">
     <label><input type="radio" name="background" value="frost"><span>Хвоя</span></label>
+    <label><input type="radio" name="background" value="mountains"><span>Горы</span></label>
+    <label><input type="radio" name="background" value="dunes"><span>Дюны</span></label>
     <label><input type="radio" name="background" value="solid"><span>Однотонный</span></label>
    </div></fieldset>
    <fieldset><legend>Цвет</legend><div class="appearance-options">
@@ -1029,7 +1031,7 @@ let sceneFrame = 0;
 let revealWorkspace = false;
 
 function syncFilm() {
-  const allowed = document.documentElement.dataset.background !== "solid" && !view && !reducedMotion.matches && !document.hidden && heroVisible;
+  const allowed = (document.documentElement.dataset.background ?? "frost") === "frost" && !view && !reducedMotion.matches && !document.hidden && heroVisible;
   if (!allowed || manualPause) {
     film.pause();
     return;

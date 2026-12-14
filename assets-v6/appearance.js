@@ -1,6 +1,6 @@
 (() => {
   const key = 'pir-diary-appearance-v1';
-  const options = { background: ['frost', 'solid'], palette: ['amethyst', 'blue', 'amber'] };
+  const options = { background: ['frost', 'mountains', 'dunes', 'solid'], palette: ['amethyst', 'blue', 'amber'] };
   const root = document.documentElement;
   let saved;
   try { saved = JSON.parse(localStorage.getItem(key)); } catch {}
