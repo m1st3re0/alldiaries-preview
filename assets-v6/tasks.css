@@ -1,0 +1,19 @@
+/* Compact task list and native editing dialog. */
+.tasks-panel .task-item { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px 16px; }
+.tasks-panel .task-check { display: flex; align-items: flex-start; gap: 10px; min-width: 0; flex: 1 1 210px; cursor: pointer; }
+.tasks-panel .task-check input { flex: 0 0 auto; width: 18px; height: 18px; margin: 3px 0 0; accent-color: #7751a8; }
+.tasks-panel .task-copy { display: grid; min-width: 0; gap: 3px; overflow-wrap: anywhere; }
+.tasks-panel .task-title, .tasks-panel .task-meta { display: block; margin: 0; }
+.tasks-panel .is-done .task-title { text-decoration: line-through; opacity: .7; }
+.tasks-panel .task-item-actions { display: flex; flex-wrap: wrap; gap: 12px; padding-left: 28px; }
+.task-dialog { width: min(440px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 24px; color: #271d38; background: rgba(250, 247, 255, .97); border: 1px solid rgba(123, 92, 161, .35); border-radius: 20px; box-shadow: 0 24px 80px rgba(37, 22, 61, .3); }
+.task-dialog::backdrop { background: rgba(29, 20, 42, .55); }
+.task-form { display: grid; gap: 15px; }
+.task-form h2 { margin: 0 0 2px; }
+.task-form label { display: grid; gap: 6px; font-weight: 600; }
+.task-form input { width: 100%; min-width: 0; min-height: 44px; padding: 9px 11px; color: #271d38; background: #fff; border: 1px solid #aa9abf; border-radius: 9px; font: inherit; }
+.task-form :focus-visible, .tasks-panel :focus-visible { outline: 3px solid #7751a8; outline-offset: 3px; }
+.task-form-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.task-legacy, .task-error { margin: 0; font-size: .9em; }
+.task-error { color: #9e2438; }
+@media (max-width: 480px) { .task-dialog { padding: 20px; } .tasks-panel .task-item-actions { width: 100%; } }

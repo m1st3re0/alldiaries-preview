@@ -37,7 +37,7 @@ nav a:hover{border-radius:999px;background:#ffffff16}
 .btn:hover{background:#e8dff2}.btn:active{transform:scale(.98)}.btn.quiet{background:#29272d;border-color:var(--line);color:var(--ink)}.btn.quiet:hover{background:#34313a}
 /* Landing and scroll sequence */
 .hero{position:relative;isolation:isolate;display:grid;align-items:center;min-height:calc(100svh - 72px);overflow:hidden}
-.hero-media{position:absolute;inset:0;z-index:-3;background:#0c0a11 url("assets/amethyst-frost.jpg") 54% 52% / cover no-repeat}
+.hero-media{position:absolute;inset:0;z-index:-3;background:#0c0a11 url("assets-v6/amethyst-frost.jpg") 54% 52% / cover no-repeat}
 .hero-media video{display:block;width:100%;height:100%;object-fit:cover;object-position:54% 52%}
 .hero::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(90deg,#0d0b12 0%,#0d0b12f7 19%,#0d0b12b0 38%,#0d0b1220 66%),linear-gradient(0deg,#100e15 0%,#100e1500 27%,#100e1500 78%,#100e1575 100%)}
 .hero-copy{padding-block:56px 82px;position:relative;z-index:1}
@@ -131,19 +131,19 @@ nav a:hover{border-radius:999px;background:#ffffff16}
  .scroll-link,.motion-toggle{background:#201829;border-color:#b393c4}
 }
 </style>
-<link rel="stylesheet" href="assets/glass.css">
-<link rel="stylesheet" href="assets/amethyst.css">
-<link rel="stylesheet" href="assets/wave-navigation.css">
-<link rel="stylesheet" href="assets/dashboard.css">
-<link rel="stylesheet" href="assets/tasks.css">
-<link rel="stylesheet" href="assets/planner.css">
-<link rel="stylesheet" href="assets/transfer.css">
-<link rel="stylesheet" href="assets/privacy.css">
-<script src="assets/vault.js"></script>
+<link rel="stylesheet" href="assets-v6/glass.css">
+<link rel="stylesheet" href="assets-v6/amethyst.css">
+<link rel="stylesheet" href="assets-v6/wave-navigation.css">
+<link rel="stylesheet" href="assets-v6/dashboard.css">
+<link rel="stylesheet" href="assets-v6/tasks.css">
+<link rel="stylesheet" href="assets-v6/planner.css">
+<link rel="stylesheet" href="assets-v6/transfer.css">
+<link rel="stylesheet" href="assets-v6/privacy.css">
+<script src="assets-v6/vault.js"></script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets-v6/apple-touch-icon.png">
+<link rel="icon" href="assets-v6/icon-192.png">
 <script>
 if (location.protocol !== 'file:') {
   const manifest = document.createElement('link');
@@ -186,7 +186,7 @@ if (location.protocol !== 'file:') {
  <div id="landing">
   <section class="hero">
    <div class="hero-media" data-glisse-backdrop aria-hidden="true">
-    <video id="hero-film" muted playsinline loop preload="none" poster="assets/amethyst-frost.jpg"></video>
+    <video id="hero-film" muted playsinline loop preload="none" poster="assets-v6/amethyst-frost.jpg"></video>
    </div>
    <div class="optic-frame">
     <div id="optic-mount" aria-hidden="true"></div>
@@ -255,11 +255,11 @@ if (location.protocol !== 'file:') {
    <div class="transfer-actions"><button id="cancel-restore">Отмена</button><button id="confirm-restore"></button></div>
   </div>
  </section>
- <section id="install-section"><img src="assets/icon-192.png" width="54" height="54" alt=""><div><h3>Дневник на экране «Домой»</h3><p id="install-help"></p><button id="install-app" hidden>Установить дневник</button></div></section>
+ <section id="install-section"><img src="assets-v6/icon-192.png" width="54" height="54" alt=""><div><h3>Дневник на экране «Домой»</h3><p id="install-help"></p><button id="install-app" hidden>Установить дневник</button></div></section>
 </dialog>
 <dialog id="privacy" aria-labelledby="privacy-title" aria-describedby="privacy-info">
  <form id="privacy-form" autocomplete="off">
-  <img src="assets/icon-192.png" width="64" height="64" alt="">
+  <img src="assets-v6/icon-192.png" width="64" height="64" alt="">
   <h2 id="privacy-title"></h2>
   <p id="privacy-info"></p>
   <label id="current-label"><span>PIN-код</span><input name="current" type="password" maxlength="12" inputmode="numeric" autocomplete="off"></label>
@@ -288,8 +288,8 @@ if (location.protocol !== 'file:') {
   <div class="actions"><button class="btn" type="submit">Сохранить занятие</button><button class="btn quiet" type="button" data-close-lesson>Отмена</button></div>
  </form>
 </dialog>
-<script src="assets/tasks.js"></script>
-<script src="assets/overview.js"></script>
+<script src="assets-v6/tasks.js"></script>
+<script src="assets-v6/overview.js"></script>
 <script>
 const days = [
   {weekday:'Понедельник', short:'Пн',
@@ -1017,7 +1017,7 @@ function syncFilm() {
     film.pause();
     return;
   }
-  if (!film.getAttribute('src')) film.src = 'assets/amethyst-motion.mp4';
+  if (!film.getAttribute('src')) film.src = 'assets-v6/amethyst-motion.mp4';
   film.play().catch(() => {});
 }
 film.addEventListener('playing', () => {
@@ -1098,11 +1098,11 @@ route();
 requestScene();
 if (!view && !reducedMotion.matches) document.querySelector('.optic-frame').classList.add('surfacing');
 </script>
-<script src="assets/planner.js"></script>
-<script src="assets/backup.js"></script>
-<script src="assets/transfer.js"></script>
-<script src="assets/install.js"></script>
-<script src="assets/privacy.js"></script>
-<script defer src="assets/glass.js?v=4"></script>
+<script src="assets-v6/planner.js"></script>
+<script src="assets-v6/backup.js"></script>
+<script src="assets-v6/transfer.js"></script>
+<script src="assets-v6/install.js"></script>
+<script src="assets-v6/privacy.js"></script>
+<script defer src="assets-v6/glass.js?v=4"></script>
 </body>
 </html>

@@ -1,0 +1,41 @@
+#privacy {
+  width: min(390px, calc(100% - 28px));
+  margin: auto;
+  max-height: 92dvh;
+  padding: clamp(20px, 5vw, 30px);
+  border: 1px solid #d6b6f56b;
+  border-radius: 28px;
+  color: #f3e8ff;
+  background: linear-gradient(150deg,#492473,#24103d 62%);
+  box-shadow: inset 0 1px #ffffff38,0 30px 100px #10051f88;
+  overscroll-behavior: contain;
+}
+#privacy::backdrop {
+  background: radial-gradient(ellipse at 50% 20%,#361960e8,#10051ff7 75%);
+  backdrop-filter: blur(20px);
+}
+#privacy img { border-radius: 16px; margin: 0 auto 16px; display: block; }
+#privacy h2 { font: inherit; font-size: 25px; font-weight: 650; letter-spacing: -.03em; text-align: center; margin: 0; }
+#privacy p { margin: 10px 0 16px; font-size: 15px; color: #e6d4fb; line-height: 1.45; text-align: center; }
+#privacy label { display: block; margin-top: 12px; font-size: 14px; }
+#privacy input[type=password], #transfer-dialog input[type=password] {
+  width: 100%; margin-top: 6px; padding: 12px; font-size: 18px; letter-spacing: .16em;
+  color: #f3e8ff; background: #10051f66; border: 1px solid #d6b6f570; border-radius: 14px;
+}
+#privacy button {
+  width: 100%; min-height: 44px; margin-top: 6px; font: inherit; font-weight: 550;
+  background: transparent; border: 0; color: #e6d4fb; border-radius: 15px;
+}
+#privacy button:hover { background: #d6b6f51a; }
+#privacy #privacy-submit { margin-top: 18px; color: #24103d; background: #d6b6f5; }
+#privacy [hidden], #privacy #privacy-error:empty { display: none; }
+#privacy #privacy-error { color: #ffd2e6; margin-bottom: 0; }
+#privacy code { display: block; padding: 14px; border-radius: 14px; overflow-wrap: anywhere; user-select: all; background: #10051f77; font-size: 16px; }
+#save-key label { display: flex; align-items: center; gap: 10px; }
+#save-key input { width: 20px; height: 20px; flex-shrink: 0; accent-color: #d6b6f5; }
+#privacy-panel .transfer-actions { flex-wrap: wrap; }
+#transfer-dialog #lock-now { background: #d6b6f5; color: #24103d; }
+#backup-credentials { margin-top: 16px; }
+.backup-fields label { display: block; margin-top: 10px; font-size: 15px; }
+.backup-fields select { width: 100%; padding: 10px; margin-top: 6px; background: #24103d; color: #f3e8ff; border: 1px solid #d6b6f570; font-size: 16px; border-radius: 12px; }
+#transfer-dialog button:disabled, #privacy form[inert] { opacity: .7; }

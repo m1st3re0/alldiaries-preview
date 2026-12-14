@@ -1,0 +1,388 @@
+#weekly-planner {
+  --planner-paper: #27163a;
+  --planner-deep: #1b102a;
+  --planner-ink: #f7edff;
+  --planner-muted: #ddc9ef;
+  --planner-line: #d7b5fa59;
+  --planner-accent: #ead4ff;
+  --planner-warning: #ffd1c2;
+  width: min(748px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: auto;
+  color: var(--planner-ink);
+  color-scheme: dark;
+  border: 1px solid #dcbcf9a0;
+  border-radius: 20px 20px 20px 5px;
+  background: linear-gradient(139deg, #6e459642, transparent 56%), var(--planner-paper);
+  box-shadow: inset 0 1px #fff3ff4a, 0 28px 90px #13071dd9;
+  font-variant-numeric: tabular-nums;
+  scrollbar-color: #8969a6 var(--planner-deep);
+}
+
+#weekly-planner::backdrop {
+  background: #13091cc4;
+  backdrop-filter: blur(7px);
+}
+
+.planner-shell {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  max-height: calc(100dvh - 34px);
+}
+
+.planner-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 23px 24px 17px;
+}
+
+.planner-header h2 {
+  font-size: clamp(24px, 4vw, 33px);
+  font-weight: 650;
+  text-wrap: initial;
+}
+
+#planner-range {
+  margin-top: 6px;
+  color: var(--planner-muted);
+  font-size: 15px;
+}
+
+.planner-close,
+.planner-button,
+.planner-tabs button {
+  appearance: none;
+  min-height: 44px;
+  margin: 0;
+  padding: 7px 12px;
+  border: 1px solid var(--planner-line);
+  border-radius: 9px;
+  background: #e6ceff0c;
+  color: var(--planner-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.planner-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  flex: none;
+  padding: 0;
+}
+
+.planner-close svg {
+  stroke-width: 1.8;
+}
+
+#weekly-planner :focus-visible {
+  outline: 2px solid #fbebff;
+  outline-offset: 3px;
+}
+
+.planner-close:hover,
+.planner-button:hover,
+.planner-tabs button:hover {
+  background: #aa72d94d;
+}
+
+.planner-tabs {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0 24px 14px;
+  border-bottom: 1px solid var(--planner-line);
+}
+
+.planner-tabs button {
+  position: relative;
+  display: grid;
+  place-content: center;
+  gap: 2px;
+  min-height: 55px;
+  padding: 5px 1px;
+  border-radius: 8px 8px 8px 2px;
+  text-align: center;
+}
+
+.planner-tabs button span {
+  color: var(--planner-muted);
+  font-size: 12px;
+}
+
+.planner-tabs button[aria-selected="true"] {
+  border-color: #e8caff;
+  background: linear-gradient(145deg, #c799ee64, #8049b45e);
+  box-shadow: inset 0 1px #fff3ff50;
+}
+
+.planner-tabs button[aria-selected="true"]::after {
+  position: absolute;
+  bottom: -1px;
+  left: 21%;
+  width: 58%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--planner-accent);
+  content: "";
+}
+
+#weekly-planner .planner-tabs button:focus-visible {
+  outline-offset: 1px;
+}
+
+.planner-body {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 15px 24px 19px;
+}
+
+.planner-day-head,
+.planner-footer,
+.planner-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.planner-day-head,
+.planner-footer {
+  justify-content: space-between;
+}
+
+.planner-day-head h3 {
+  font-size: 19px;
+  font-weight: 650;
+  text-wrap: initial;
+}
+
+.planner-list {
+  padding: 0;
+  margin: 10px 0 0;
+  list-style: none;
+}
+
+.planner-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--planner-line);
+}
+
+.planner-row time,
+.planner-row p,
+.planner-empty,
+.planner-status {
+  color: var(--planner-muted);
+  font-size: 14px;
+}
+
+.planner-row time {
+  align-self: start;
+  margin-top: 3px;
+}
+
+.planner-row strong,
+.planner-row p,
+.planner-error {
+  overflow-wrap: anywhere;
+  unicode-bidi: plaintext;
+}
+
+.planner-row p {
+  line-height: 1.4;
+}
+
+.planner-row-button[data-planner-action="delete"],
+.planner-error {
+  color: var(--planner-warning);
+}
+
+.planner-row-button[data-planner-action="delete"] {
+  border-color: #ffc0af57;
+}
+
+.planner-row-removed strong {
+  text-decoration: line-through;
+}
+
+.planner-empty {
+  padding: 6px 0 11px;
+}
+
+.planner-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 10px 12px;
+  padding: 14px;
+  margin: 13px 0 16px;
+  border: 1px solid var(--planner-line);
+  border-radius: 11px 11px 11px 4px;
+  background: #241336;
+}
+
+.planner-form h4,
+.planner-wide {
+  grid-column: 1 / -1;
+}
+
+.planner-form h4 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.planner-form label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  color: var(--planner-muted);
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.planner-form input,
+.planner-form textarea,
+.planner-form select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--planner-line);
+  border-radius: 7px;
+  color: var(--planner-ink);
+  background: var(--planner-deep);
+  font: inherit;
+  font-size: 16px;
+}
+
+.planner-form textarea {
+  resize: vertical;
+}
+
+.planner-footer {
+  gap: 10px 14px;
+  padding: 12px 24px;
+  border-top: 1px solid var(--planner-line);
+  background: #211031a6;
+}
+
+.planner-footer > .planner-actions {
+  margin-inline-start: auto;
+}
+
+.planner-feedback {
+  display: grid;
+  justify-items: start;
+  width: 100%;
+  max-height: 25dvh;
+  overflow: auto;
+  gap: 7px;
+  padding: 6px 4px;
+  font-size: 14px;
+}
+
+.planner-status {
+  flex: 1 1 190px;
+  line-height: 1.35;
+}
+
+.planner-primary {
+  color: #221033;
+  background: var(--planner-accent);
+  border-color: transparent;
+}
+
+.planner-primary:hover {
+  background: #fff3ff;
+}
+
+.planner-primary:disabled {
+  cursor: wait;
+  opacity: .7;
+}
+
+@media (max-width: 570px) {
+  #weekly-planner {
+    width: calc(100vw - 16px);
+    max-height: calc(100dvh - 16px);
+    border-radius: 15px 15px 15px 4px;
+  }
+
+  .planner-shell {
+    max-height: calc(100dvh - 18px);
+  }
+
+  .planner-header,
+  .planner-tabs,
+  .planner-body,
+  .planner-footer {
+    padding-inline: 13px;
+  }
+
+  .planner-header {
+    padding-block: 16px 13px;
+  }
+
+  .planner-tabs {
+    gap: 4px;
+    padding-bottom: 11px;
+  }
+
+  .planner-tabs button {
+    font-size: 12px;
+  }
+
+  .planner-body {
+    padding-block: 11px 13px;
+  }
+
+  .planner-day-head h3 {
+    font-size: 18px;
+  }
+
+  .planner-row {
+    grid-template-columns: 43px minmax(0, 1fr);
+    gap: 5px 7px;
+  }
+
+  .planner-row-actions {
+    grid-column: 2;
+  }
+
+  .planner-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-height: 360px) {
+  .planner-shell {
+    max-height: none;
+    grid-template-rows: auto auto auto auto;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  #weekly-planner {
+    --planner-line: #c9a8e3;
+    background: var(--planner-paper);
+  }
+
+  #weekly-planner::backdrop {
+    background: #13091cee;
+    backdrop-filter: none;
+  }
+
+  .planner-footer {
+    background: var(--planner-deep);
+  }
+}
